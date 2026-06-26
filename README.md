@@ -48,10 +48,33 @@ cmd.exe /c echo
 This showed that the program was trying to write output to: C:\random\output_flag.txt It also looked like it used cmd.exe /c echo to print something into the file.
 
 ### Step 5
+In the unpacked program, the code created the output file, then tried to redirect command output into it.
 
+However, the program appeared to mess up the standard output handle. Instead of correctly using the file handle for standard output, it used an incorrect value during the redirection check.
+
+Because of that, the program failed its own test and printed:
+
+[!] I didn't work!
+
+So instead of only trying to run the broken executable, I inspected the unpacked payload directly.
 ### Step 6
+Inside the unpacked executable, I found these Base64-looking string pieces:
+
+cGljb0NURns0
+MTFfNHIzXzRw
+MTVfbjA3aDFu
+OV8zbDUzXzli
+Njk5MTFlfQo=
+
+I combined them into one string:
+
+cGljb0NURns0MTFfNHIzXzRwMTVfbjA3aDFuOV8zbDUzXzliNjk5MTFlfQo=
+
+Then I decoded it using Base64:
 
 ## Flag
+This produced the flag:
+picoCTF{411_4r3_4p15_n07h1n9_3l53_9b69911e}
 
-```text
-flag{put_your_flag_here}
+#What I learned
+From this challenege I learned that an excutable may contian another hiddn excutable inside. I learned that sometimes binary does not need to be fully fixedor excuted. If you try to reverse engineer the unpacked payload can still show you what it was trying toi write.
